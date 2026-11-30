@@ -53,6 +53,12 @@ jobs:
 #     branches: [main]
 #   workflow_dispatch:
 #
+# # Only pull request runs share a group. A group shared by push runs would
+# # cancel pending runs on main and skip building those commits.
+# concurrency:
+#   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+#   cancel-in-progress: true
+#
 # permissions:
 #   id-token: write
 #   contents: read
@@ -94,7 +100,6 @@ jobs:
 #       gh-artifact-name: build-artifacts-generic-x86_64
 #       oidc-provider-name: gh-dev-test
 #       oidc-audience: aerospike/testing
-#     secrets: inherit
 #
 #   # Merge per-build artifacts into a single artifact for downstream jobs.
 #   collect:
@@ -165,4 +170,3 @@ jobs:
 #       jf-metadata-build-id: ${{ github.run_id }}-${{ github.run_attempt }}-buildinfo
 #       oidc-provider-name: gh-dev-test
 #       oidc-audience: aerospike/testing
-#     secrets: inherit
