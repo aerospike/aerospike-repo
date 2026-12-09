@@ -85,11 +85,11 @@ jobs:
 #
 #       - name: Extract version
 #         id: extract
-#         uses: aerospike/shared-workflows/.github/actions/extract-version-from-tag@6496e882d9cd855dabfdfebdd06de10e21cc6d02 # feat/DEVINFRA-89-job-workflow-sha
+#         uses: aerospike/shared-workflows/.github/actions/extract-version-from-tag@2d5c25e61a55016516634c1c75e465d79ec699b4 # v5.2.0
 #
 #   cicd:
 #     needs: extract-version
-#     uses: aerospike/shared-workflows/.github/workflows/reusable_artifacts-cicd.yaml@6496e882d9cd855dabfdfebdd06de10e21cc6d02 # feat/DEVINFRA-89-job-workflow-sha
+#     uses: aerospike/shared-workflows/.github/workflows/reusable_artifacts-cicd.yaml@2d5c25e61a55016516634c1c75e465d79ec699b4 # v5.2.0
 #     with:
 #       jf-project: test
 #       jf-build-name: test-build
