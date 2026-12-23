@@ -3,33 +3,39 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
+    cooldown:
+      default-days: 7
+      exclude:
+        - aerospike/shared-workflows*
+    groups:
+      shared-workflows:
+        patterns:
+          - aerospike/shared-workflows*
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
-  # Add additional package ecosystems as needed for your project
-  # Python dependencies (uncomment if using Python)
-  # - package-ecosystem: "pip"
-  #   directory: "/"
+  # Copy this entry once per package ecosystem the repo uses and set
+  # package-ecosystem: uv (repo has uv.lock), pip, npm, gomod, maven, nuget,
+  # docker or docker-compose.
+  # - package-ecosystem: uv
+  #   directory: /
   #   schedule:
-  #     interval: "weekly"
-  #   open-pull-requests-limit: 10
-
-  # Node.js dependencies (uncomment if using npm)
-  # - package-ecosystem: "npm"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   open-pull-requests-limit: 10
-
-  # Go dependencies (uncomment if using Go)
-  # - package-ecosystem: "gomod"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   open-pull-requests-limit: 10
-
-  # Docker dependencies (uncomment if using Docker)
-  # - package-ecosystem: "docker"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   open-pull-requests-limit: 10
+  #     interval: weekly
+  #   cooldown:
+  #     default-days: 7
+  #   groups:
+  #     security:
+  #       applies-to: security-updates
+  #       patterns:
+  #         - "*"
+  #     minor-and-patch:
+  #       patterns:
+  #         - "*"
+  #       update-types:
+  #         - minor
+  #         - patch

@@ -88,9 +88,11 @@ create one to override tags.
 
 ## Dependabot
 
-The template has Dependabot configured for GitHub Actions updates.
-Uncomment the appropriate section in `.github/dependabot.yml` for your
-package ecosystem (pip, npm, gomod, or docker).
+The template has Dependabot configured for GitHub Actions updates. It runs
+weekly, groups minor and patch updates into one PR, and puts shared-workflows
+updates in a separate PR. For each package ecosystem the repo uses, copy the
+commented entry in `.github/dependabot.yml` and set `package-ecosystem` (uv,
+pip, npm, gomod, maven, nuget, docker or docker-compose).
 
 ## Shared Workflows Version
 
